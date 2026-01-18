@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- লগইন/রেজিস্টার মডাল -->
+    <div id="authModal" class="auth-modal">
+        <div class="auth-box">
+            <h1>My Website</h1>
+            
+            <!-- লগইন ফর্ম -->
+            <div id="loginForm" class="form-active">
+                <h2>Login</h2>
+                <form id="loginSubmit">
+                    <input type="email" id="loginEmail" placeholder="Email" required>
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                    <button type="submit">Login</button>
+                </form>
+                <p>নতুন ব্যবহারকারী? <a href="#" onclick="toggleAuth()">Register করুন</a></p>
+            </div>
+            
+            <!-- রেজিস্টার ফর্ম -->
+            <div id="registerForm" class="form-hidden">
+                <h2>Register</h2>
+                <form id="registerSubmit">
+                    <input type="text" id="regUsername" placeholder="Username" required>
+                    <input type="email" id="regEmail" placeholder="Email" required>
+                    <input type="password" id="regPassword" placeholder="Password" required>
+                    <input type="password" id="regConfirmPassword" placeholder="Confirm Password" required>
+                    <button type="submit">Register</button>
+                </form>
+                <p>ইতিমধ্যে অ্যাকাউন্ট আছে? <a href="#" onclick="toggleAuth()">Login করুন</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- মূল ওয়েবসাইট (লগইন করার পরে) -->
+    <div id="mainContent" class="main-content hidden">
+        <!-- ফটো মডাল -->
+        <div id="photoModal" class="photo-modal hidden">
+            <div class="modal-content">
+                <button class="modal-close">&times;</button>
+                <img id="modalImage" src="" alt="Photo">
+                <div class="modal-nav">
+                    <button id="prevBtn" class="modal-btn">❮</button>
+                    <button id="nextBtn" class="modal-btn">❯</button>
+                </div>
+            </div>
+        </div>
+
+        <header>
+            <div class="header-left">
+                <h1><a href="#" onclick="location.reload()">Alif</a></h1>
+            </div>
+            <h1 class="header-title">Welcome to My Website</h1>
+            <div class="header-right">
+                <div class="user-profile">
+                    <div class="profile-menu">
+                        <div class="profile-pic" id="profilePicBtn">👤</div>
+                        <input type="file" id="profilePicInput" accept="image/*" style="display: none;">
+                        <div class="profile-dropdown hidden" id="profileDropdown">
+                            <button id="uploadProfileBtn">Upload Photo</button>
+                            <button id="viewProfileBtn">See your Photo</button>
+                        </div>
+                    </div>
+                    <span id="username"></span>
+                </div>
+                <button id="logoutBtn">Logout</button>
+            </div>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="#about">About Me</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact Me</a></li>
+                <li><a href="#photo">Photo Gallery</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <section id="about">
+                <h2>About Me</h2>
+                <p>Hello! I am Alif, and this is my first website using HTML and CSS.</p>
+            </section>
+
+            <section id="projects">
+                <h2>My Projects</h2>
+                <ul>
+                    <li>Photo Upload</li>
+                    <li>Project 2</li>
+                    <li>Project 3</li>
+                </ul>
+            </section>
+
+            <section id="contact">
+                <h2>Contact Me</h2>
+                <p>Email: alif10101@gmail.com</p>
+                <button id="contactButton">Click Me!</button>
+            </section>
+
+            <section id="photo">
+                <h2>Photo Gallery</h2>
+                <h3>Upload Your Photo</h3>
+                <input type="file" id="photoUpload" accept="image/*" multiple>
+                <button id="uploadButton">Upload Photo</button>
+                <div id="uploadStatus"></div>
+                <div id="photoGallery" class="photo-gallery"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Alif Mahmud</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
